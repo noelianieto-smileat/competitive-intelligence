@@ -191,17 +191,14 @@ function viewHome() {
       h('button', { class: 'btn', onclick: () => openEditor(null) }, '+ Añadir novedad')),
     catChips(f.cat),
     h('div', { class: 'filters' }, monthSelect(route), st, q, count),
-    ed && ed.summary_html ? h('details', { class: 'sumd' }, h('summary', {}, 'Resumen de ' + monthLabel(ed.month).toLowerCase()), h('div', { html: ed.summary_html })) : null,
     grid
   ];
 }
 
 /* ---------- resumen del mes anterior ---------- */
 function previousEdition() {
-  const pad = n => String(n).padStart(2, '0'), now = new Date();
-  const cur = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-01`;
-  const pd = new Date(now.getFullYear(), now.getMonth() - 1, 1), prev = `${pd.getFullYear()}-${pad(pd.getMonth() + 1)}-01`;
-  return state.editions.find(e => e.month === prev) || state.editions.find(e => e.month < cur) || state.editions[0] || null;
+  // La pestaña Resumen enseña la edición más reciente que tiene resumen escrito (si no hay ninguna, la más reciente).
+  return state.editions.find(e => e.summary_html) || state.editions[0] || null;
 }
 function viewResumen() {
   const ed = previousEdition();
